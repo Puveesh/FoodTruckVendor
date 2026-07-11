@@ -1,0 +1,10 @@
+toek should be in front end
+client will send the /endpoints plus the token 
+req will reach the filter class and perform operations (this is only filter class)
+    -extract the jwt token which will provide claims (which is the data or payloads)
+    -extract only the subject (user name is the value)
+    -verify the username is present in database or not 
+    -check the token validity(if expired the user need to login again)
+    -create an authentication object using user
+    -store the client side IP address (safety measure)
+    -set the authentication object inside a container called has secuirity context holder

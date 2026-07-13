@@ -8,3 +8,10 @@ req will reach the filter class and perform operations (this is only filter clas
     -create an authentication object using user
     -store the client side IP address (safety measure)
     -set the authentication object inside a container called has secuirity context holder
+
+
+BCrypt is when once encrypted it cannot be decrypted
+
+extractUsername(token)
+extractClaim(toekn, function)
+extractAllClaims(token)

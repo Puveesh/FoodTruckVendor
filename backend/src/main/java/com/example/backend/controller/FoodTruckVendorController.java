@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,6 +34,7 @@ public class FoodTruckVendorController {
 
     // Add Vendor
     @Operation(summary = "Add a new Food Truck Vendor")
+    @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN')")
     @PostMapping
     public ResponseEntity<FoodTruckVendor> addVendor(
             @RequestBody FoodTruckVendor vendor) {
@@ -44,6 +46,7 @@ public class FoodTruckVendorController {
 
     // Get All Vendors
     @Operation(summary = "Get all Food Truck Vendors")
+    @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN')")
     @GetMapping
     public ResponseEntity<List<FoodTruckVendor>> getAllVendors() {
 
@@ -54,6 +57,7 @@ public class FoodTruckVendorController {
 
     // Get Vendor by ID
     @Operation(summary = "Get Food Truck Vendor by ID")
+    @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN')")
     @GetMapping("/{id}")
     public ResponseEntity<FoodTruckVendor> getVendorById(
             @PathVariable int id) {
@@ -65,6 +69,7 @@ public class FoodTruckVendorController {
 
     // Update Vendor
     @Operation(summary = "Update Food Truck Vendor")
+    @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN')")
     @PutMapping("/{id}")
     public ResponseEntity<FoodTruckVendor> updateVendor(
             @PathVariable int id,
@@ -77,6 +82,7 @@ public class FoodTruckVendorController {
 
     // Delete Vendor
     @Operation(summary = "Delete Food Truck Vendor")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteVendor(
             @PathVariable int id) {

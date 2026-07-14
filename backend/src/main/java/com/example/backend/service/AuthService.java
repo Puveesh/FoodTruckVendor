@@ -13,7 +13,7 @@ import com.example.backend.dto.RegisterRequest;
 import com.example.backend.model.Role;
 import com.example.backend.model.User;
 import com.example.backend.repository.UserRepo;
-import com.example.backend.secuirity.CustomUserDetailsService;
+import com.example.backend.security.CustomUserDetailsService;
 import com.example.backend.util.JwtUtil;
 
 @Service

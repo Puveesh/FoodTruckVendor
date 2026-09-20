@@ -15,7 +15,11 @@ public interface FoodTruckVendorRepo extends JpaRepository<FoodTruckVendor, Inte
 
     List<FoodTruckVendor> findByNameContainingIgnoreCase(String name);
 
-    Optional<FoodTruckVendor> findByPhoneNumber(String phoneNumber);
+    Optional<FoodTruckVendor> findFirstByUserId(int userId);
+
+    List<FoodTruckVendor> findByUserId(int userId);
+
+    List<FoodTruckVendor> findAllByUserId(int userId);
 
     boolean existsByPhoneNumber(String phoneNumber);
 }

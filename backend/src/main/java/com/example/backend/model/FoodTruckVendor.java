@@ -1,5 +1,7 @@
 package com.example.backend.model;
 
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -30,6 +32,11 @@ public class FoodTruckVendor{
 
     @Schema(description = "Phone Number", example = "9876543210")
     private String phoneNumber;
+
+    @OneToOne
+    @Schema(description = "Associated User Account")
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
 
     public FoodTruckVendor() {
     }
@@ -80,5 +87,12 @@ public class FoodTruckVendor{
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
+    }
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

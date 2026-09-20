@@ -34,7 +34,7 @@ public class FoodTruckVendorController {
 
     // Add Vendor
     @Operation(summary = "Add a new Food Truck Vendor")
-    @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN', 'VENDOR')")
     @PostMapping
     public ResponseEntity<FoodTruckVendor> addVendor(
             @RequestBody FoodTruckVendor vendor) {
@@ -46,7 +46,7 @@ public class FoodTruckVendorController {
 
     // Get All Vendors
     @Operation(summary = "Get all Food Truck Vendors")
-    @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN','VENDOR')")
     @GetMapping
     public ResponseEntity<List<FoodTruckVendor>> getAllVendors() {
 
@@ -57,7 +57,7 @@ public class FoodTruckVendorController {
 
     // Get Vendor by ID
     @Operation(summary = "Get Food Truck Vendor by ID")
-    @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN','VENDOR')")
     @GetMapping("/{id}")
     public ResponseEntity<FoodTruckVendor> getVendorById(
             @PathVariable int id) {
@@ -100,6 +100,15 @@ public class FoodTruckVendorController {
         return new ResponseEntity<>(
                 ex.getMessage(),
                 HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<String> handleIllegalState(
+            IllegalStateException ex) {
+
+        return new ResponseEntity<>(
+                ex.getMessage(),
+                HttpStatus.CONFLICT);
     }
 
 }

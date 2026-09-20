@@ -1,5 +1,8 @@
 package com.example.backend.service;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -50,7 +53,16 @@ public class AuthService {
         user.setUsername(request.getUsername());
         user.setEmail(request.getEmail());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setRole(Role.VENDOR);
+
+        Role userRole = Role.VENDOR;
+        if (request.getRole() != null && !request.getRole().trim().isEmpty()) {
+            try {
+                userRole = Role.valueOf(request.getRole().trim().toUpperCase());
+            } catch (IllegalArgumentException e) {
+                userRole = Role.VENDOR;
+            }
+        }
+        user.setRole(userRole);
         user.setEnabled(true);
 
         userRepository.save(user);
@@ -69,9 +81,15 @@ public class AuthService {
         UserDetails userDetails =
                 customUserDetailsService.loadUserByUsername(request.getUsername());
 
-        String token = jwtUtil.generateToken(userDetails);
+        User user = userRepository.findByUsername(request.getUsername())
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-        return new LoginResponse(token);
+        Map<String, String> claims = new HashMap<>();
+        claims.put("role", user.getRole().name());
+
+        String token = jwtUtil.generateToken(userDetails, claims);
+
+        return new LoginResponse(token, user.getUsername(), user.getRole().name());
     }
 
 }

@@ -15,3 +15,153 @@ BCrypt is when once encrypted it cannot be decrypted
 extractUsername(token)
 extractClaim(toekn, function)
 extractAllClaims(token)
+
+
+1. configuration ✅
+
+Current
+
+CorsConfiguration.java
+swaggerconfig.java
+
+No more files are required here unless you later add:
+
+MailConfig.java           (Email)
+StorageConfig.java        (File Upload)
+2. controller
+
+Current
+
+AuthController.java
+FoodTruckVendorController.java
+
+Need to create
+
+ApplicationController.java
+DocumentController.java
+ReviewController.java
+InspectionController.java
+NotificationController.java
+DashboardController.java
+AdminController.java
+ReportController.java
+3. dto
+
+Current
+
+LoginRequest
+LoginResponse
+RegisterRequest
+
+Need
+
+ApplicationRequest.java
+ApplicationResponse.java
+
+DocumentRequest.java
+DocumentResponse.java
+
+ReviewRequest.java
+ReviewResponse.java
+
+InspectionRequest.java
+InspectionResponse.java
+
+NotificationResponse.java
+
+DashboardResponse.java
+
+ReportResponse.java
+4. model
+
+Current
+
+FoodTruckVendor.java
+Role.java
+User.java
+
+Need
+
+Application.java
+Document.java
+Review.java
+Inspection.java
+Notification.java
+
+Optional later
+
+AuditLog.java
+License.java
+5. repository
+
+Current
+
+FoodTruckVendorRepo.java
+UserRepo.java
+
+Need
+
+ApplicationRepo.java
+
+DocumentRepo.java
+
+ReviewRepo.java
+
+InspectionRepo.java
+
+NotificationRepo.java
+6. service
+
+Current
+
+AuthService.java
+FoodTruckVendorService.java
+
+Need
+
+ApplicationService.java
+
+DocumentService.java
+
+ReviewService.java
+
+InspectionService.java
+
+NotificationService.java
+
+DashboardService.java
+
+ReportService.java
+7. security
+
+Current
+
+CustomUserDetailsService.java
+JwtAuthenticationFilter.java
+SecurityConfig.java
+
+JWT Authentication is basically finished.
+
+You only need small improvements later like:
+
+AccessDeniedHandler
+
+AuthenticationEntryPoint
+
+(optional)
+8. util
+
+Current
+
+GenerateJwtKey.java
+JwtUtil.java
+
+Later
+
+FileUploadUtil.java
+
+EmailUtil.java
+
+PdfGenerator.java
+
+DateUtil.java

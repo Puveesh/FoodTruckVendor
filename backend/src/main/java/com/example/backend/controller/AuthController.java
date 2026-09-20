@@ -17,8 +17,11 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody RegisterRequest request) {
-
-        return ResponseEntity.ok(authService.register(request));
+        String result = authService.register(request);
+        if (result != null && result.contains("already exists")) {
+            return ResponseEntity.badRequest().body(result);
+        }
+        return ResponseEntity.ok(result);
     }
 
     @PostMapping("/login")
